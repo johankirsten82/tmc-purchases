@@ -7,7 +7,7 @@
  "NAME": "TMC Sahara Purchases",
  "SHORT": "TMC Purchases",
  "VER": 104,
- "VERSION": "1.16.0",
+ "VERSION": "1.17.0",
  "CACHE_PREFIX": "pp",
  "COLOR": "#0f766e",
  "REPORT_COLOR": "#1B7F3B",
@@ -218,7 +218,7 @@ main>.hsdBar{margin:0 0 12px}
 .hsdBar.ncW button{background:#0f766e!important}.hsdBar.ncW button.sec{background:#0f766e!important}
 body.hasNc{padding-top:0}
 #updW #updBar{position:static!important;transform:none!important;left:auto!important;top:auto!important;max-width:none!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;z-index:auto!important}</style></head><body>
-<header id="hBand"><img class="hLogo" src="icons/icon-192.png" alt=""><h1 class="t"><span class="tN"><span class="tfull">TMC Purchases</span><span class="tshort">TMC Purchases</span></span><small class="hVer" id="hAppVer">v1.16.0</small></h1><div class="hdr hSw"><span id="hS" class="hSw"><button type="button" id="syDot" class="hS" style="display:none"></button></span><button type="button" id="mbtn" class="hico" aria-label="">🗂️</button><button type="button" id="uBtn" class="sydot" title="" style="display:none">👤</button><span id="hLang" class="hSw"><select id="lang" class="hLang" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option><option value="af">AF</option></select></span></div></header>
+<header id="hBand"><img class="hLogo" src="icons/icon-192.png" alt=""><h1 class="t"><span class="tN"><span class="tfull">TMC Purchases</span><span class="tshort">TMC Purchases</span></span><small class="hVer" id="hAppVer">v1.17.0</small></h1><div class="hdr hSw"><span id="hS" class="hSw"><button type="button" id="syDot" class="hS" style="display:none"></button></span><button type="button" id="mbtn" class="hico" aria-label="">🗂️</button><button type="button" id="uBtn" class="sydot" title="" style="display:none">👤</button><span id="hLang" class="hSw"><select id="lang" class="hLang" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option><option value="af">AF</option></select></span></div></header>
 <div id="langDlg" style="display:none" role="dialog" aria-modal="true">
 <div class="card"><h3>🌐 Language</h3>
 <div class="langPick">
@@ -1350,7 +1350,7 @@ $("oCsv").onclick=()=>{const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const 
 orders.forEach(o=>o.lines.forEach((l,i)=>{const r=AL.lines[o.id+"|"+i]||{};rows.push([o.no,o.sup,o.status,o.placed,o.expected,l.name,l.size,l.qty,l.unit,l.price,lt(Object.assign({cur:cur},l)),oTot(o),cur,o.notes,o.reqBy||"",r.b||0,r.rem||0,l.st||r.st||""])}));
 const b=new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="orders-"+today()+".csv";a.click();markExport()};
 applyLang();reset();
-(function(){var APP=window.APP_VER=108,REG=null,READY=false,LATEST=+localStorage.pa_latest||APP,_rl=false,CHK=0;window.APP_VERSION="1.16.0";
+(function(){var APP=window.APP_VER=108,REG=null,READY=false,LATEST=+localStorage.pa_latest||APP,_rl=false,CHK=0;window.APP_VERSION="1.17.0";
 /* ---------------- Auto-update (pp10, from TMC Base VER 11) ----------------
    When a new version is found the app saves open work, locks saves (save()/delLines() refuse), shows a full-screen
    "Updating… please wait", activates the new worker and reloads. Offline / check fails: nothing happens, retry next open.
@@ -2118,15 +2118,16 @@ E.forEach(function(e){var c=CUR(e),v=(+e.qty||0)*(+e.price||0);if(c==="LYD")Lt+=
 s.push("");s.push("🧮 "+E.length+" "+t("waItems"));s.push("*"+t("waTot")+": "+money(F,"FCFA")+"*");if(Lt)s.push("*"+t("waTot")+" LYD: "+money(Lt,"LYD")+"*");return s.join("\n")};
 function go(url){var w=null;try{w=window.open(url,"_blank")}catch(e){}if(!w)location.href=url}
 window.waUrl=function(phone,txt){var d=digits(phone);return "https://wa.me/"+(d?d:"")+"?text="+encodeURIComponent(txt)};
-window.waInv=function(bid,after){var b=(batches||[]).filter(function(x){return String(x.id)===String(bid)})[0];if(!b||window.NOPRICE){if(after)after();return}var txt=waText(b);
+window.waCan=function(){return !window.PERM||!!window.PERM.paid};/* v1.17.0: the invoice button follows the Paid permission, NOT "See totals & price history" */
+window.waInv=function(bid,after){var b=(batches||[]).filter(function(x){return String(x.id)===String(bid)})[0];if(!b||!waCan()){if(after)after();return}var txt=waText(b);
 var d=$("waDlg");if(d)d.remove();d=document.createElement("div");d.id="waDlg";d.className="sldlg";document.body.appendChild(d);
 function close(){d.remove();if(after)after()}
-function main(){d.innerHTML='<div class="card waCard"><h3 style="margin-top:0">✅ '+esc(t("waInv"))+'</h3><pre class="waPre" dir="auto">'+esc(txt)+'</pre><button type="button" class="waGo" id="waSend">'+esc(t("waSend"))+'</button><button type="button" class="sec waX" id="waClose">'+esc(t("waClose"))+'</button></div>';
+function main(){d.innerHTML='<div class="card waCard"><h3 style="margin-top:0">✅ '+esc(t("waInv"))+'</h3>'+(window.NOPRICE?'':'<pre class="waPre" dir="auto">'+esc(txt)+'</pre>')+'<button type="button" class="waGo" id="waSend">'+esc(t("waSend"))+'</button><button type="button" class="sec waX" id="waClose">'+esc(t("waClose"))+'</button></div>';
 $("waClose").onclick=close;$("waSend").onclick=function(){if(!C.length){go(waUrl("",txt));return}pick()}}
 function pick(){var S=C.slice().sort(function(a,b){return String(a.name).localeCompare(String(b.name))});d.innerHTML='<div class="card waCard"><button type="button" class="navBack" id="waBk">'+esc(t("navBack"))+'</button><h3 style="margin-top:0">📤 '+esc(t("waPick"))+'</h3>'+S.map(function(c){return '<button type="button" class="waGo waC" data-wap="'+esc(c.phone)+'">👤 '+esc(c.name)+' <small dir="ltr">'+esc(nice(c.phone))+'</small></button>'}).join("")+'<button type="button" class="sec waC2" id="waAny">'+esc(t("waOther"))+'</button></div>';
 d.querySelectorAll("[data-wap]").forEach(function(x){x.onclick=function(){go(waUrl(x.dataset.wap,txt))}});$("waAny").onclick=function(){go(waUrl("",txt))};$("waBk").onclick=main}
 main()};
-window.waBtn=function(bid){return window.NOPRICE?"":'<button type="button" class="sec mini waRe" data-wainv="'+esc(bid)+'" title="'+esc(t("waResend"))+'" aria-label="'+esc(t("waResend"))+'">📤</button>'};
+window.waBtn=function(bid){return !waCan()?"":'<button type="button" class="sec mini waRe" data-wainv="'+esc(bid)+'" title="'+esc(t("waResend"))+'" aria-label="'+esc(t("waResend"))+'">📤</button>'};
 function init(){var a=$("waAddB");if(a)a.onclick=addC;draw()}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();</script>
 <script>/* v83 purchase numbers + pots text */(function(){

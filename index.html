@@ -7,7 +7,7 @@
  "NAME": "TMC Sahara Purchases",
  "SHORT": "TMC Purchases",
  "VER": 104,
- "VERSION": "1.19.0",
+ "VERSION": "1.20.0",
  "CACHE_PREFIX": "pp",
  "COLOR": "#0f766e",
  "REPORT_COLOR": "#1B7F3B",
@@ -218,7 +218,7 @@ main>.hsdBar{margin:0 0 12px}
 .hsdBar.ncW button{background:#0f766e!important}.hsdBar.ncW button.sec{background:#0f766e!important}
 body.hasNc{padding-top:0}
 #updW #updBar{position:static!important;transform:none!important;left:auto!important;top:auto!important;max-width:none!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;z-index:auto!important}</style></head><body>
-<header id="hBand"><img class="hLogo" src="icons/icon-192.png" alt=""><h1 class="t"><span class="tN"><span class="tfull">TMC Purchases</span><span class="tshort">TMC Purchases</span></span><small class="hVer" id="hAppVer">v1.19.0</small></h1><div class="hdr hSw"><span id="hS" class="hSw"><button type="button" id="syDot" class="hS" style="display:none"></button></span><button type="button" id="mbtn" class="hico" aria-label="">🗂️</button><button type="button" id="uBtn" class="sydot" title="" style="display:none">👤</button><span id="hLang" class="hSw"><select id="lang" class="hLang" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option><option value="af">AF</option></select></span></div></header>
+<header id="hBand"><img class="hLogo" src="icons/icon-192.png" alt=""><h1 class="t"><span class="tN"><span class="tfull">TMC Purchases</span><span class="tshort">TMC Purchases</span></span><small class="hVer" id="hAppVer">v1.20.0</small></h1><div class="hdr hSw"><span id="hS" class="hSw"><button type="button" id="syDot" class="hS" style="display:none"></button></span><button type="button" id="mbtn" class="hico" aria-label="">🗂️</button><button type="button" id="uBtn" class="sydot" title="" style="display:none">👤</button><span id="hLang" class="hSw"><select id="lang" class="hLang" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option><option value="af">AF</option></select></span></div></header>
 <div id="langDlg" style="display:none" role="dialog" aria-modal="true">
 <div class="card"><h3>🌐 Language</h3>
 <div class="langPick">
@@ -1350,7 +1350,7 @@ $("oCsv").onclick=()=>{const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const 
 orders.forEach(o=>o.lines.forEach((l,i)=>{const r=AL.lines[o.id+"|"+i]||{};rows.push([o.no,o.sup,o.status,o.placed,o.expected,l.name,l.size,l.qty,l.unit,l.price,lt(Object.assign({cur:cur},l)),oTot(o),cur,o.notes,o.reqBy||"",r.b||0,r.rem||0,l.st||r.st||""])}));
 const b=new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="orders-"+today()+".csv";a.click();markExport()};
 applyLang();reset();
-(function(){var APP=window.APP_VER=110,REG=null,READY=false,LATEST=+localStorage.pa_latest||APP,_rl=false,CHK=0;window.APP_VERSION="1.19.0";
+(function(){var APP=window.APP_VER=110,REG=null,READY=false,LATEST=+localStorage.pa_latest||APP,_rl=false,CHK=0;window.APP_VERSION="1.20.0";
 /* ---------------- Auto-update (pp10, from TMC Base VER 11) ----------------
    When a new version is found the app saves open work, locks saves (save()/delLines() refuse), shows a full-screen
    "Updating… please wait", activates the new worker and reloads. Offline / check fails: nothing happens, retry next open.

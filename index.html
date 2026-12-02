@@ -224,7 +224,7 @@ html.no-items .htile[data-go="M"]{display:none!important}
 #mgr h2[data-t="manage"]{display:none}
 #tabR .rpPick,#tabR .rpBtns,#tabR #msCard>.row,#tabR #pdCard>.row{display:grid;grid-template-columns:1fr;gap:8px}
 #tabR .rpPick button,#tabR .rpBtns button,#tabR #msCsv,#tabR #msXlsx,#tabR #pdCsv,#tabR #pdXlsx,#tabR #mrBtn,#tabR #rpGo{width:100%;min-height:56px;margin:0}
-/* v1.21.1 layout fixes (Johan 1 Dec 2026) */
+/* v1.21.2 layout fixes (Johan 1 Dec 2026) */
 h3[data-t="outT"],h3[data-t="usT"],h3[data-t="clT"],h3[data-t="rpT"],h3[data-t="syncT"],h3[data-t="missT"],#gMain>h3.repH{display:none!important}
 #usAdd{margin-inline-start:auto}
 #pCancel,#mCancel,#oCancel,#ccancel,#cancel{display:none!important}
@@ -232,7 +232,7 @@ h3[data-t="outT"],h3[data-t="usT"],h3[data-t="clT"],h3[data-t="rpT"],h3[data-t="
 #uChk{margin-top:8px}
 </style>
 </head><body>
-<header id="hBand"><img class="hLogo" src="icons/icon-192.png" alt=""><h1 class="t"><span class="tN"><span class="tfull">TMC Purchases</span><span class="tshort">TMC Purchases</span></span><small class="hVer" id="hAppVer">v1.21.1</small></h1><div class="hdr hSw"><span id="hS" class="hSw"><button type="button" id="syDot" class="hS" style="display:none"></button></span><button type="button" id="uBtn" class="sydot" title="" style="display:none">👤</button><span id="hLang" class="hSw"><select id="lang" class="hLang" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option><option value="af">AF</option></select></span></div></header>
+<header id="hBand"><img class="hLogo" src="icons/icon-192.png" alt=""><h1 class="t"><span class="tN"><span class="tfull">TMC Purchases</span><span class="tshort">TMC Purchases</span></span><small class="hVer" id="hAppVer">v1.21.2</small></h1><div class="hdr hSw"><span id="hS" class="hSw"><button type="button" id="syDot" class="hS" style="display:none"></button></span><button type="button" id="uBtn" class="sydot" title="" style="display:none">👤</button><span id="hLang" class="hSw"><select id="lang" class="hLang" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option><option value="af">AF</option></select></span></div></header>
 <div id="langDlg" style="display:none" role="dialog" aria-modal="true">
 <div class="card"><h3>🌐 Language</h3>
 <div class="langPick">
@@ -1203,8 +1203,9 @@ function restore2(D){ready=true;if(!D)return;var done=0;
  try{if(D.c){showTab("P");showMgr(1);var ci=D.c.edit?cat.findIndex(function(c){return c.name===D.c.edit}):-1;if(ci>=0)cedit(ci);SV("cname",D.c.name);SV("cunitSel",D.c.unit);SV("cprice",D.c.price);done++}}catch(e){console.error(e)}
  try{if(D.m&&(window.PERM||{}).admin){showTab("P");var mb=D.m.bid?batches.find(function(b){return String(b.id)===String(D.m.bid)}):null;missOpen(mb||null);SV("mDate",D.m.date);SV("mItem",D.m.item);SV("mSize",D.m.size);SV("mQty",D.m.qty);SV("mUnit",D.m.unit);SV("mPrice",D.m.price);SV("mCur",D.m.cur);SV("mBy",D.m.by);SV("mNote",D.m.note);done++}}catch(e){console.error(e)}
  try{if(D.o){showTab("O");var o=D.o.id!=null?orders.find(function(x){return String(x.id)===String(D.o.id)}):null;if(D.o.id==null||o){oOpen(o||null);SV("oNo",D.o.no);SV("oSup",D.o.sup);SV("oReq",D.o.req);SV("oPlaced",D.o.placed);SV("oExp",D.o.exp);SV("oStatus",D.o.status);SV("oNotes",D.o.notes);$("oLines").innerHTML="";(D.o.lines||[]).forEach(function(l){lineRow(l)});oCalc();done++}}}catch(e){console.error(e)}
- try{if(D.a){var ao=orders.find(function(x){return String(x.id)===String(D.a.oid)});if(ao){showTab("O");oAddDlg(ao);var Rw=$("oaRows");if(Rw){for(var i=1;i<D.a.rows.length;i++)$("oaMore").click();[].slice.call(Rw.querySelectorAll(".oarow")).forEach(function(w,i){var r=D.a.rows[i]||{};w.querySelector(".oaN").value=r.n||"";w.querySelector(".oaS").value=r.s||"";w.querySelector(".oaQ").value=r.q||"";var u=w.querySelector(".oaU");if(r.u){if(![].slice.call(u.options).some(function(x){return x.value===r.u}))u.add(new Option(r.u,r.u));u.value=r.u}});if(document.activeElement)document.activeElement.blur();done++}}}}catch(e){console.error(e)}
- if(D._tab&&!D.o&&!D.a&&D._tab!=="P"&&!(D.p||D.m||D.c))showTab(D._tab);
+ try{if(D.a&&0){var ao=orders.find(function(x){return String(x.id)===String(D.a.oid)});if(ao){showTab("O");oAddDlg(ao);var Rw=$("oaRows");if(Rw){for(var i=1;i<D.a.rows.length;i++)$("oaMore").click();[].slice.call(Rw.querySelectorAll(".oarow")).forEach(function(w,i){var r=D.a.rows[i]||{};w.querySelector(".oaN").value=r.n||"";w.querySelector(".oaS").value=r.s||"";w.querySelector(".oaQ").value=r.q||"";var u=w.querySelector(".oaU");if(r.u){if(![].slice.call(u.options).some(function(x){return x.value===r.u}))u.add(new Option(r.u,r.u));u.value=r.u}});if(document.activeElement)document.activeElement.blur();done++}}}}catch(e){console.error(e)}
+ /* v1.21.2: the app ALWAYS opens on Home - drafts are filled in quietly, the last screen is never restored */
+ try{showTab("H")}catch(e){}
  last="";write();if(done)note()}
 window.drRestoreNow=restore;
 var tries=0;window.drLogout=function(){clearTimeout(tmr);tmr=null;write();ready=false;try{reset()}catch(e){}try{oShow(0)}catch(e){}try{var a=$("epDlg");if(a)a.remove()}catch(e){}try{var sd=$("spDlg");if(sd)sd.remove()}catch(e){}try{missB=null;$("missForm").style.display="none"}catch(e){}try{creset()}catch(e){}try{showMgr(0)}catch(e){}var nn=$("drNote");if(nn)nn.remove();last=""};window.drArm=function(){tries=0;wait()};(function wait(){tries++;var g=$("gate"),lg=$("login");if(window.PERM&&!g&&!lg&&localStorage.pa_user){setTimeout(restore,150);return}if(tries<600)setTimeout(wait,300)})();
@@ -2543,7 +2544,7 @@ showTab=function(k){
  return r};
 try{applyLang()}catch(e){}
 })();</script>
-<script>/* v1.21.1: Check for update next to Version; top Back also closes an open form (the old bottom Cancel); Back stack */
+<script>/* v1.21.2: Check for update next to Version; top Back also closes an open form (the old bottom Cancel); Back stack */
 (function(){
 var X={en:{updChk:"Check for update"},fr:{updChk:"Chercher une mise à jour"},af:{updChk:"Kyk vir nuwe weergawe"},ar:{updChk:"البحث عن تحديث"}};
 Object.keys(X).forEach(function(l){Object.assign(T[l]||(T[l]={}),X[l])});
